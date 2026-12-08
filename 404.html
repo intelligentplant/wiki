@@ -1,0 +1,36 @@
+---
+layout: default
+title: "Page not found"
+permalink: /404.html
+---
+<article class="wiki-article wiki-error">
+  <div class="wiki-error-body">
+    <img class="wiki-error-bot"
+         src="{{ '/assets/img/error-search-bot.png' | relative_url }}"
+         alt="" width="400" />
+
+    <h1 class="header">We apologise, we could not find the resource you are looking for&hellip;</h1>
+
+    <p id="legacyNote" hidden>
+      This address came from the old DokuWiki, and we could not work out which page
+      it belongs to now. The page may have been renamed or removed.
+    </p>
+    <p id="plainNote" hidden>
+      There is no page at this address. It may have been renamed or removed.
+    </p>
+
+    <p>
+      Contact Intelligent Plant Support at
+      <a href="mailto:support@intelligentplant.com?subject=Industrial App Store Wiki">support@intelligentplant.com</a>,
+      use the search box in the contents panel on the left, or go back to the
+      <a href="{{ '/index.html' | relative_url }}">Industrial App Store Wiki</a>.
+    </p>
+
+    <p class="font-size-small" id="detail" hidden></p>
+  </div>
+</article>
+
+<!-- Repairs old DokuWiki addresses (dots in the namespace -> slashes in the
+     path) before settling for the 404. Kept in its own file rather than inline
+     so no Markdown or HTML minifier can get at the script body. -->
+<script src="{{ '/assets/js/legacy-redirect.js' | relative_url }}"></script>

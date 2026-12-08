@@ -178,6 +178,41 @@ served or executed by the wiki. `npm audit` therefore reports advisories (curren
 moderate ones in `react-router-dom`) that cannot affect the published site — they are dev-time
 dependencies of the sync step only.
 
+## Old DokuWiki URLs
+
+The apps still link to the wiki through the retired DokuWiki host:
+
+```
+https://appstore.intelligentplant.com/wiki/doku.php?id=alarm_analysis.reports.stalealarms:stale_alarms
+```
+
+An IIS rule there turns the `id` into a path on this site by replacing `:` with `/`, appending
+`.html` and prefixing `/wiki/`. It is a blind string transform and knows nothing about our
+permalinks. DokuWiki namespaces are dot separated (`alarm_analysis.reports.stalealarms`) while the
+converter flattened them into directories (`alarm_analysis/reports/stalealarms`), so the address
+the rule builds does not exist here.
+
+`404.html` + `assets/js/legacy-redirect.js` repair those addresses: on an unknown path, dots in the
+**directory** part become slashes, the result is checked with a HEAD request, and the browser is
+sent there if it exists. Nothing to generate and nothing to keep in sync — the rule runs per request,
+so it follows the content automatically.
+
+Only the directory part is rewritten, because three pages have a genuine dot in the name
+(`aspentech_ip.21.html`, `connect_to_ip.21.rest_api_via_app_store_connect.html`,
+`alarm_analysis.reports.average_alarms_….html`) and some `assets/media/` folders legitimately have
+dots. Those resolve normally, so the 404 handler never sees them.
+
+Not covered: bare namespace ids such as `id=general` (no dots, so nothing to infer), and
+`lib/exe/fetch.php?media=…` image URLs (the media path is in the query string, which a static host
+cannot branch on — the rule already sent those to `/wiki/` before this existed).
+
+The page itself follows the App Store portal's error page
+(`ias-portal` → `src/AppStore/Views/Errors/404.cshtml`) so a user who follows an old link lands on
+something that looks like the rest of the product: centred column, the search-bot illustration
+(`assets/img/error-search-bot.png`, copied from the portal), the apology, and the support contact.
+It keeps the wiki's own toolbar and contents panel rather than the portal's bare chrome, and takes
+all its colours from the theme tokens, so it follows Light / Dark / Blue like every other page.
+
 ## Publishing
 
 Push to the `wiki-2026` branch. GitHub Pages builds it with the built-in Jekyll engine (no custom

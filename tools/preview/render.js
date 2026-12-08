@@ -64,9 +64,15 @@ function walk(dir, base = dir, out = []) {
   return out;
 }
 
+// `site.baseurl` is read by the 404 page's redirect logic, so it has to match
+// _config.yml here or the preview would compute different URLs than production.
+const configText = fs.readFileSync(path.join(repo, '_config.yml'), 'utf8');
+const baseUrl = (configText.match(/^baseurl:\s*["']?([^"'\s#]*)["']?/m) || [, ''])[1].replace(/\/+$/, '');
+
 const site = {
   title: 'Industrial App Store Wiki',
   description: 'Documentation for the Industrial App Store.',
+  baseurl: baseUrl,
   data: { nav: JSON.parse(fs.readFileSync(path.join(repo, '_data', 'nav.json'), 'utf8')) },
 };
 
@@ -82,6 +88,9 @@ for (const f of fs.readdirSync(path.join(repo, '_layouts'))) {
 const sources = [
   ...walk(path.join(repo, 'wiki')).map((r) => path.join(repo, 'wiki', r)),
   path.join(repo, 'index.md'),
+  // GitHub Pages serves a custom 404 page; render it too so the legacy-URL
+  // redirect logic can be exercised locally instead of only after deploy.
+  ...(fs.existsSync(path.join(repo, '404.html')) ? [path.join(repo, '404.html')] : []),
 ];
 
 fs.rmSync(outDir, { recursive: true, force: true });
@@ -96,7 +105,16 @@ const errors = [];
     try {
       const parsed = readFrontMatter(fs.readFileSync(file, 'utf8'));
       fm = parsed.fm;
-      htmlBody = md.render(parsed.body);
+      // Jekyll runs Liquid over an .html page's body but never Markdown, so
+      // `<p hidden>` in 404.html must reach the layout untouched. Running
+      // markdown-it over it would escape the raw HTML. Markdown pages keep going
+      // through markdown-it (which the preview has always done, without a prior
+      // Liquid pass — no page currently needs one).
+      if (/\.html$/i.test(file)) {
+        htmlBody = await engine.parseAndRender(parsed.body, { page: { ...fm, url: fm.permalink }, site });
+      } else {
+        htmlBody = md.render(parsed.body);
+      }
     } catch (e) {
       errors.push(`${rel}: ${e.message}`);
       continue;
