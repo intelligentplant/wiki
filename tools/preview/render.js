@@ -64,8 +64,10 @@ function walk(dir, base = dir, out = []) {
   return out;
 }
 
-// `site.baseurl` is read by the 404 page's redirect logic, so it has to match
-// _config.yml here or the preview would compute different URLs than production.
+// `relative_url` needs `site.baseurl` to prefix every asset and link, so it has
+// to match _config.yml here or the preview would emit different URLs than
+// production. (The 404 page's redirect does not read it — it derives the base
+// from its own script URL at runtime.)
 const configText = fs.readFileSync(path.join(repo, '_config.yml'), 'utf8');
 const baseUrl = (configText.match(/^baseurl:\s*["']?([^"'\s#]*)["']?/m) || [, ''])[1].replace(/\/+$/, '');
 

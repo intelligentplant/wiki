@@ -19,13 +19,16 @@
  * have dots; rewriting those would break addresses that already work.
  *
  * The candidate is checked with a HEAD request before redirecting, so a wrong
- * guess ends on an honest 404 instead of bouncing to another dead end. Nothing
- * needs regenerating when pages are added or moved: the rule is applied at
- * request time, so it cannot drift from the content.
+ * guess ends on an honest 404 instead of bouncing to another dead end. DokuWiki
+ * treated page names case-insensitively and this host does not, so a lowercased
+ * candidate is tried before giving up. Nothing needs regenerating when pages are
+ * added or moved: the rule is applied at request time, so it cannot drift from
+ * the content.
  *
- * Lives in a .js file rather than inline in 404.html because the page body goes
- * through kramdown, and a blank line inside a <script> block ends the raw-HTML
- * region and lets the Markdown parser at the JavaScript.
+ * Lives in a .js file rather than inline in 404.html so no Markdown or HTML
+ * minifier can get at the script body. Jekyll does not run the Markdown
+ * converter over an .html page — 404.html gets Liquid only, like every other
+ * .html file here — so the separation is about the minifier, not the converter.
  */
 (function () {
   'use strict';
@@ -75,16 +78,34 @@
   var fixed = dir.replace(/\./g, '/') + leaf;
   if (fixed === rest) return giveUp(path);
 
-  report('legacyNote', BASE + fixed);
+  // Shown straight away: the address looks like a legacy one, so say so even
+  // while the check is in flight and if the check fails.
+  report('legacyNote');
 
-  var target = BASE + fixed + location.hash;
-  fetch(BASE + fixed, { method: 'HEAD' }).then(
-    function (res) {
-      if (!res.ok) return giveUp(path);
-      // replace(), not assign(): this page never enters history, so Back returns
-      // to wherever the link was rather than to another 404.
-      location.replace(target);
-    },
-    function () { giveUp(path); }
-  );
+  // What to send the browser to, once we know which candidate exists. The query
+  // string rides along: the converter that produced these addresses ignored it,
+  // but keeping it costs nothing and preserves anything that was in the URL.
+  function go(candidate) {
+    // replace(), not assign(): this page never enters history, so Back returns
+    // to wherever the link was rather than to another 404.
+    location.replace(BASE + candidate + location.search + location.hash);
+  }
+
+  // DokuWiki matched page names without regard to case and this host is case
+  // sensitive, so a differently cased spelling of the same page is a plausible
+  // answer. Try the address as written first, then lowercased; the file names
+  // here are all lowercase, so the second guess is only ever a rescue.
+  function tryResolve(candidate) {
+    fetch(BASE + candidate + location.search, { method: 'HEAD' }).then(
+      function (res) {
+        if (res.ok) return go(candidate);
+        var lower = candidate.toLowerCase();
+        if (lower !== candidate) return tryResolve(lower);
+        giveUp(path);
+      },
+      function () { giveUp(path); }
+    );
+  }
+
+  tryResolve(fixed);
 })();
