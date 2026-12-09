@@ -13,17 +13,22 @@
  *
  * The rule: in the DIRECTORY part of the path, dots become slashes.
  *
+ * The candidate is checked with a HEAD request before redirecting, so a wrong
+ * guess ends on an honest 404 instead of bouncing to another dead end.
+ *
  * Only the directory part is rewritten. `aspentech_ip.21.html` and
  * `connect_to_ip.21.rest_api_via_app_store_connect.html` are real pages with a
  * genuine dot in the name, and some folders under assets/media legitimately
- * have dots; rewriting those would break addresses that already work.
+ * have dots; rewriting those would break addresses that already work. A dotted
+ * page name therefore never reaches the 404 handler, and if one ever did the
+ * address is left alone rather than guessed at.
  *
- * The candidate is checked with a HEAD request before redirecting, so a wrong
- * guess ends on an honest 404 instead of bouncing to another dead end. DokuWiki
- * treated page names case-insensitively and this host does not, so a lowercased
- * candidate is tried before giving up. Nothing needs regenerating when pages are
- * added or moved: the rule is applied at request time, so it cannot drift from
- * the content.
+ * DokuWiki treated page names case-insensitively and this host does not, so an
+ * address that merely differs in case is retried lowercased too, whether or not
+ * it had dots to repair.
+ *
+ * Nothing needs regenerating when pages are added or moved: the rule is applied
+ * at request time, so it cannot drift from the content.
  *
  * Lives in a .js file rather than inline in 404.html so no Markdown or HTML
  * minifier can get at the script body. Jekyll does not run the Markdown
@@ -47,40 +52,78 @@
     }
   })();
 
-  function report(which, asked) {
-    var detail = document.getElementById('detail');
-    if (detail && asked) {
-      detail.hidden = false;
-      detail.textContent = asked;
+  var asked = location.pathname;
+
+  // One paragraph, three states, written by this script: neutral while the check
+  // is in flight, then either the plain "no page here" or the DokuWiki
+  // explanation. Staged in the page rather than as static text so the reader is
+  // never shown a failure before the answer arrives.
+  function writeNote(text) {
+    var note = document.getElementById('note');
+    if (note) {
+      note.hidden = false;
+      note.textContent = text;
     }
-    var note = document.getElementById(which);
-    if (note) note.hidden = false;
   }
 
-  // Settle on the plain "not found" message, undoing any "looking for …" hint.
-  function giveUp(asked) {
-    var legacy = document.getElementById('legacyNote');
-    if (legacy) legacy.hidden = true;
-    report('plainNote', asked);
+  // Shown while the check is in flight. Deliberately neutral: on a slow
+  // connection the reader should not see an error before the page they wanted
+  // turns up.
+  function searching() {
+    writeNote('Looking for the new address…');
+  }
+
+  // Settle on a message once the answer is known. `legacy` picks the wording: the
+  // DokuWiki explanation is the more informative of the two and is kept for a
+  // failure that happened after the address had been worked out, so the reader
+  // still learns the link came from the old wiki and the detail line says what
+  // could not be resolved.
+  function settle(legacy) {
+    writeNote(legacy
+      ? 'This address came from the old DokuWiki, and we could not work out which' +
+        ' page it belongs to now. The page may have been renamed or removed.'
+      : 'There is no page at this address. It may have been renamed or removed.');
+    var d = document.getElementById('detail');
+    if (d) {
+      d.hidden = false;
+      d.textContent = asked;
+    }
   }
 
   var path = location.pathname;
-  if (BASE && path.indexOf(BASE + '/') !== 0) return giveUp(path);
+  var outside = !!(BASE && path.indexOf(BASE + '/') !== 0);
+  var rest = outside ? '' : path.slice(BASE.length) || '/';
 
-  var rest = path.slice(BASE.length) || '/';
   var cut = rest.lastIndexOf('/');
   var dir = rest.slice(0, cut);
   var leaf = rest.slice(cut);
 
-  // No dots in the directory: there is nothing to infer, leave the 404 alone.
-  if (dir.indexOf('.') === -1) return giveUp(path);
+  // Is this address one the converter could have produced, and if so what should
+  // it have been? `legacy` also decides the wording if nothing resolves.
+  var legacy = false;
+  var fixed = '';
 
-  var fixed = dir.replace(/\./g, '/') + leaf;
-  if (fixed === rest) return giveUp(path);
+  if (!outside && dir.indexOf('.') !== -1) {
+    // The folders are dotted: the id had `:` inside it. The last segment may be
+    // dotted as well — the namespace's final part, with the real page name
+    // appended as the directory — and those dots belong to the same flattened
+    // namespace.
+    legacy = true;
+    fixed = dir.replace(/\./g, '/') + leaf;
+  }
 
-  // Shown straight away: the address looks like a legacy one, so say so even
-  // while the check is in flight and if the check fails.
-  report('legacyNote');
+  // DokuWiki matched page names without regard to case and this host is case
+  // sensitive, so a differently cased spelling of the same page is a plausible
+  // answer. The IIS rule replaced every `:` with `/`, so an id whose only damage
+  // was case — `General:Security` arrives as `/wiki/General/Security.html`, no
+  // dots but the wrong case — has nothing to rewrite and used to be written off
+  // before this retry could help. Not a legacy address, so a failure keeps the
+  // plain wording.
+  var retryCase = !legacy && !outside && /[A-Z]/.test(path);
+
+  if (!legacy && !retryCase) return settle(false);
+
+  searching();
 
   // What to send the browser to, once we know which candidate exists. The query
   // string rides along: the converter that produced these addresses ignored it,
@@ -91,21 +134,20 @@
     location.replace(BASE + candidate + location.search + location.hash);
   }
 
-  // DokuWiki matched page names without regard to case and this host is case
-  // sensitive, so a differently cased spelling of the same page is a plausible
-  // answer. Try the address as written first, then lowercased; the file names
-  // here are all lowercase, so the second guess is only ever a rescue.
+  // The file names here are all lowercase, so the lowercased guess is only ever a
+  // rescue.
   function tryResolve(candidate) {
     fetch(BASE + candidate + location.search, { method: 'HEAD' }).then(
       function (res) {
         if (res.ok) return go(candidate);
         var lower = candidate.toLowerCase();
         if (lower !== candidate) return tryResolve(lower);
-        giveUp(path);
+        settle(legacy);
       },
-      function () { giveUp(path); }
+      function () { settle(legacy); }
     );
   }
 
-  tryResolve(fixed);
+  if (legacy) tryResolve(fixed);
+  else tryResolve(rest.toLowerCase());
 })();

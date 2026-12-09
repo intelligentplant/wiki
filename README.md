@@ -193,18 +193,33 @@ converter flattened them into directories (`alarm_analysis/reports/stalealarms`)
 the rule builds does not exist here.
 
 `404.html` + `assets/js/legacy-redirect.js` repair those addresses: on an unknown path, dots in the
-**directory** part become slashes, the result is checked with a HEAD request, and the browser is
-sent there if it exists. Nothing to generate and nothing to keep in sync — the rule runs per request,
-so it follows the content automatically.
+**directory** part become slashes, the result is checked with a HEAD request, and the browser is sent
+there if it exists. Nothing to generate and nothing to keep in sync — the rule runs per request, so it
+follows the content automatically.
 
 Only the directory part is rewritten, because three pages have a genuine dot in the name
 (`aspentech_ip.21.html`, `connect_to_ip.21.rest_api_via_app_store_connect.html`,
 `alarm_analysis.reports.average_alarms_….html`) and some `assets/media/` folders legitimately have
 dots. Those resolve normally, so the 404 handler never sees them.
 
+DokuWiki matched page names without regard to case and this host does not, so an address with no dots
+to repair is still retried lowercased: `General:Security` reaches the 404 page as
+`/wiki/General/Security.html`, and the lowercase `/wiki/general/security.html` is tried before
+giving up.
+
 Not covered: bare namespace ids such as `id=general` (no dots, so nothing to infer), and
 `lib/exe/fetch.php?media=…` image URLs (the media path is in the query string, which a static host
 cannot branch on — the rule already sent those to `/wiki/` before this existed).
+
+While the check is in flight the page shows a neutral "Looking for the new address…" rather than an
+error, so a slow connection never flashes a failure before the redirect. If nothing resolves, the
+message keeps the DokuWiki explanation once the address has been worked out, and only falls back to
+the plain "no page at this address" when the path was not a legacy one to begin with.
+
+`node tools/preview/render.js` and `node tools/preview/serve.js` exercise this locally: the preview
+applies `site.baseurl` to `relative_url` like the real build, and its server answers unknown paths
+with the 404 page, so `http://localhost:8099/wiki/alarm_analysis.reports.stalealarms/stale_alarms.html`
+resolves exactly as production would.
 
 The page itself follows the App Store portal's error page
 (`ias-portal` → `src/AppStore/Views/Errors/404.cshtml`) so a user who follows an old link lands on
