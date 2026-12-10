@@ -1,0 +1,39 @@
+---
+layout: default
+title: "Page not found"
+permalink: /404.html
+---
+<article class="wiki-article wiki-error">
+  <div class="wiki-error-body">
+    <img class="wiki-error-bot"
+         src="{{ '/assets/img/error-search-bot.png' | relative_url }}"
+         alt="" width="400" />
+
+    <!-- The heading is neutral until assets/js/legacy-redirect.js has settled.
+         Someone who followed a working old DokuWiki link should not be told the
+         page is missing and then redirected a moment later, so the apology is
+         written in by the script alongside the wording of the paragraph below.
+         The neutral default also degrades sanely with JavaScript switched off:
+         the reader sees a waiting state, never a false failure. -->
+    <h1 class="header" id="apology">Looking for the page you asked for&hellip;</h1>
+
+    <!-- One paragraph, three states. The same script writes the wording:
+         neutral while the check is in flight, then the plain "no page here"
+         or the DokuWiki explanation. -->
+    <p id="note" hidden></p>
+
+    <p id="help" hidden>
+      Contact Intelligent Plant Support at
+      <a href="mailto:support@intelligentplant.com?subject=Industrial%20App%20Store%20Wiki">support@intelligentplant.com</a>,
+      use the search box in the contents panel on the left, or go back to the
+      <a href="{{ '/index.html' | relative_url }}">Industrial App Store Wiki</a>.
+    </p>
+
+    <p class="font-size-small" id="detail" hidden></p>
+  </div>
+</article>
+
+<!-- Repairs old DokuWiki addresses (dots in the namespace -> slashes in the
+     path) before settling for the 404. Kept in its own file rather than inline
+     so no Markdown or HTML minifier can get at the script body. -->
+<script src="{{ '/assets/js/legacy-redirect.js' | relative_url }}"></script>
