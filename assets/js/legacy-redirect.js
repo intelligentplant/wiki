@@ -16,12 +16,22 @@
  * The candidate is checked with a HEAD request before redirecting, so a wrong
  * guess ends on an honest 404 instead of bouncing to another dead end.
  *
- * Only the directory part is rewritten. `aspentech_ip.21.html` and
+ * Only the directory part is rewritten, and only outside the /assets/ tree.
+ * `aspentech_ip.21.html` and
  * `connect_to_ip.21.rest_api_via_app_store_connect.html` are real pages with a
  * genuine dot in the name, and some folders under assets/media legitimately
  * have dots; rewriting those would break addresses that already work. A dotted
  * page name therefore never reaches the 404 handler, and if one ever did the
  * address is left alone rather than guessed at.
+ *
+ * The same applies to a broken link under a dotted media folder: a dot in
+ * `assets/media/alarm_analysis.reports.stalealarms/` is part of the folder's own
+ * name, not a flattened namespace, so nothing is inferred from it and the address
+ * gets the plain "no page here" rather than the DokuWiki explanation.
+ *
+ * The page's apology heading and support paragraph are written by this script too,
+ * not left as static text: until the check settles the reader should see a waiting
+ * state, not a failure followed by a redirect.
  *
  * DokuWiki treated page names case-insensitively and this host does not, so an
  * address that merely differs in case is retried lowercased too, whether or not
@@ -54,16 +64,27 @@
 
   var asked = location.pathname;
 
-  // One paragraph, three states, written by this script: neutral while the check
-  // is in flight, then either the plain "no page here" or the DokuWiki
-  // explanation. Staged in the page rather than as static text so the reader is
-  // never shown a failure before the answer arrives.
+  // Everything the reader sees is written from here, not left as static text in
+  // the page. 404.html ships a neutral waiting state and no failure wording, so
+  // someone who followed a working old DokuWiki link is never told the page is
+  // missing and then redirected a moment later.
   function writeNote(text) {
     var note = document.getElementById('note');
     if (note) {
       note.hidden = false;
       note.textContent = text;
     }
+  }
+
+  function setApology(text) {
+    var h = document.getElementById('apology');
+    if (h) h.textContent = text;
+  }
+
+  // The support links only make sense once we know the address is really gone.
+  function showHelp() {
+    var help = document.getElementById('help');
+    if (help) help.hidden = false;
   }
 
   // Shown while the check is in flight. Deliberately neutral: on a slow
@@ -79,10 +100,12 @@
   // still learns the link came from the old wiki and the detail line says what
   // could not be resolved.
   function settle(legacy) {
+    setApology('We apologise, we could not find the resource you are looking for…');
     writeNote(legacy
       ? 'This address came from the old DokuWiki, and we could not work out which' +
         ' page it belongs to now. The page may have been renamed or removed.'
       : 'There is no page at this address. It may have been renamed or removed.');
+    showHelp();
     var d = document.getElementById('detail');
     if (d) {
       d.hidden = false;
@@ -103,7 +126,15 @@
   var legacy = false;
   var fixed = '';
 
-  if (!outside && dir.indexOf('.') !== -1) {
+  // Anything under /assets/ is excluded outright. Media folders legitimately have
+  // dots in their names (`assets/media/alarm_analysis.reports.stalealarms/`), so
+  // a dot there says nothing about a DokuWiki id — but a broken link under one of
+  // those folders would otherwise be told it "came from the old DokuWiki", and the
+  // rewritten guess would be a nonsense path with the real prefix mangled. Only
+  // pages outside the asset tree are treated as addresses the converter produced.
+  var isAsset = rest.indexOf('/assets/') === 0;
+
+  if (!outside && !isAsset && dir.indexOf('.') !== -1) {
     // The folders are dotted: the id had `:` inside it. The last segment may be
     // dotted as well — the namespace's final part, with the real page name
     // appended as the directory — and those dots belong to the same flattened
@@ -119,7 +150,7 @@
   // dots but the wrong case — has nothing to rewrite and used to be written off
   // before this retry could help. Not a legacy address, so a failure keeps the
   // plain wording.
-  var retryCase = !legacy && !outside && /[A-Z]/.test(path);
+  var retryCase = !legacy && !outside && !isAsset && /[A-Z]/.test(path);
 
   if (!legacy && !retryCase) return settle(false);
 

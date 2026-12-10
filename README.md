@@ -202,6 +202,11 @@ Only the directory part is rewritten, because three pages have a genuine dot in 
 `alarm_analysis.reports.average_alarms_….html`) and some `assets/media/` folders legitimately have
 dots. Those resolve normally, so the 404 handler never sees them.
 
+Nothing under `/assets/` is rewritten at all, and gets no DokuWiki wording. A dot in a media folder
+name is part of that folder's own name rather than a flattened namespace, so a broken link such as
+`/wiki/assets/media/alarm_analysis.reports/missing.pdf` is treated as an ordinary missing file
+instead of being sent down a rewritten guess and explained as an old wiki address.
+
 DokuWiki matched page names without regard to case and this host does not, so an address with no dots
 to repair is still retried lowercased: `General:Security` reaches the 404 page as
 `/wiki/General/Security.html`, and the lowercase `/wiki/general/security.html` is tried before
@@ -215,6 +220,11 @@ While the check is in flight the page shows a neutral "Looking for the new addre
 error, so a slow connection never flashes a failure before the redirect. If nothing resolves, the
 message keeps the DokuWiki explanation once the address has been worked out, and only falls back to
 the plain "no page at this address" when the path was not a legacy one to begin with.
+
+The heading and the support paragraph follow the same rule: both are written by the script rather than
+left as static text, so a reader who is about to be redirected is never shown the apology. With
+JavaScript switched off the neutral waiting state stays on screen, which is a worse answer than an
+apology but not a false one.
 
 `node tools/preview/render.js` and `node tools/preview/serve.js` exercise this locally: the preview
 applies `site.baseurl` to `relative_url` like the real build, and its server answers unknown paths

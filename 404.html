@@ -9,15 +9,20 @@ permalink: /404.html
          src="{{ '/assets/img/error-search-bot.png' | relative_url }}"
          alt="" width="400" />
 
-    <h1 class="header">We apologise, we could not find the resource you are looking for&hellip;</h1>
+    <!-- The heading is neutral until assets/js/legacy-redirect.js has settled.
+         Someone who followed a working old DokuWiki link should not be told the
+         page is missing and then redirected a moment later, so the apology is
+         written in by the script alongside the wording of the paragraph below.
+         The neutral default also degrades sanely with JavaScript switched off:
+         the reader sees a waiting state, never a false failure. -->
+    <h1 class="header" id="apology">Looking for the page you asked for&hellip;</h1>
 
-    <!-- One paragraph, three states. assets/js/legacy-redirect.js writes the
-         wording: neutral while the check is in flight, then the plain "no page
-         here" or the DokuWiki explanation. Staged here rather than as a static
-         heading so the reader never sees a failure before the answer arrives. -->
+    <!-- One paragraph, three states. The same script writes the wording:
+         neutral while the check is in flight, then the plain "no page here"
+         or the DokuWiki explanation. -->
     <p id="note" hidden></p>
 
-    <p>
+    <p id="help" hidden>
       Contact Intelligent Plant Support at
       <a href="mailto:support@intelligentplant.com?subject=Industrial%20App%20Store%20Wiki">support@intelligentplant.com</a>,
       use the search box in the contents panel on the left, or go back to the
