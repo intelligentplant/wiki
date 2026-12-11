@@ -30,7 +30,7 @@ Changing the channel requires the App Store Connect service to be restarted. The
 
 ### Modifying the App Store Connect update check schedule
 
-When automatic updates are enabled, App Store Connect updates itself when new software packages are available. This results in short periods of downtime.
+If automatic updates are enabled, App Store Connect updates itself when new software packages are available. This results in short periods of downtime.
 
 Updates are usually published on Fridays during UK business hours, but pre-release packages and security updates may be published at other times. If this is not convenient, you can set your update schedule:
 
@@ -63,6 +63,8 @@ You can also update to a specific package version:
 `ipdc-update package install <VERSION>`
 
 The App Store Connect service is stopped while an update is installed and is started again afterwards. A backup of the existing installation is created before the update is applied.
+
+After an update has been applied, we recommend that you verify that your App Store Connect node is running.
 
 ### Re-enabling App Store Connect automatic updates
 
