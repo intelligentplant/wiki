@@ -19,11 +19,11 @@ Configure the Data Core TCP Printer driver to act as an Alarm & Event listener.
 
 3. Provide a meaningful name and description, then configure the following key settings:
 
-3.1 TCP Settings > TCP Port: (e.g. "9000")
+   3.1 TCP Settings > TCP Port: (e.g. "9000")
 
-3.2 Printer Settings > Message Delimiter: (e.g. "<13><10" for carriage-return line-feed)
+   3.2 Printer Settings > Message Delimiter: (e.g. "<13><10" for carriage-return line-feed)
 
-3.3. Printer Settings > Trim Messages: (e.g. "False" if you wish to maintain line width and character positioning)
+   3.3. Printer Settings > Trim Messages: (e.g. "False" if you wish to maintain line width and character positioning)
 
 4. Enable the printer by switching the Disabled status to "False".
 

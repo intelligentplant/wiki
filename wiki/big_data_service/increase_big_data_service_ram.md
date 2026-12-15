@@ -10,31 +10,31 @@ Consider increasing memory allocation up to up to 1/3rd of a server’s availabl
 
 1. Check available server memory to determine available RAM
 
-<img src="/wiki/assets/media/big_data_service/bdcustom_06.png" alt="bdcustom_06" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/big_data_service/bdcustom_06.png" alt="bdcustom_06" style="max-width:500px" loading="lazy" />
 
 2.  Stop the Big Data Service
 
-- Open Windows Services.
-- Find “Intelligent Plant Big Data Service”.
-- Right click, and select “Stop”.
+    - Open Windows Services.
+    - Find “Intelligent Plant Big Data Service”.
+    - Right click, and select “Stop”.
 
-<img src="/wiki/assets/media/big_data_service/bdcustom_02.png" alt="bdcustom_02" style="max-width:500px" loading="lazy" />
+    <img src="/wiki/assets/media/big_data_service/bdcustom_02.png" alt="bdcustom_02" style="max-width:500px" loading="lazy" />
 
 3. Launch the Big Data Service manager
 
-- Open a cmd prompt in administrator mode.
-- Navigate to %ProgramFiles%\Intelligent Plant\Big Data\es\bin\
-- Enter: service.bat manager
+   - Open a cmd prompt in administrator mode.
+   - Navigate to %ProgramFiles%\Intelligent Plant\Big Data\es\bin\
+   - Enter: service.bat manager
 
-<img src="/wiki/assets/media/big_data_service/bdcustom_07.png" alt="bdcustom_07" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/big_data_service/bdcustom_07.png" alt="bdcustom_07" style="max-width:500px" loading="lazy" />
 
 4. Under Java properties, increase the Initial and Maximum memory pools.
 
-In this example, we’ve increased it from 1024MB to 2048MB.
+   In this example, we’ve increased it from 1024MB to 2048MB.
 
-Click apply and close the properties window.
+   Click apply and close the properties window.
 
-<img src="/wiki/assets/media/big_data_service/bdcustom_08.png" alt="bdcustom_08" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/big_data_service/bdcustom_08.png" alt="bdcustom_08" style="max-width:500px" loading="lazy" />
 
 5. Restart the Big Data Service
 

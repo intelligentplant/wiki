@@ -31,11 +31,11 @@ Once installed, open the configuration page (http://localhost:2006/Service)
 
 1. Authorize App Store Connect by selecting "Log In".
 
-The account you use to log-in is important. For example, if you log-in using a work account, the App Store Connection is immediately assoicated with your organization, thus enabling [data sharing with organization colleagues and other parties trusted by your organization](/wiki/general/organization_user_and_data_management.html).
+   The account you use to log-in is important. For example, if you log-in using a work account, the App Store Connection is immediately assoicated with your organization, thus enabling [data sharing with organization colleagues and other parties trusted by your organization](/wiki/general/organization_user_and_data_management.html).
 
-Typically, the person in charge of the App Store Connect performs the initial log-in operation. Alternatively, a dedicated service account can be employed. For the latter, the service account does not need any elevated priviliges, but must support interactive login to allow for the initial authentication step.
+   Typically, the person in charge of the App Store Connect performs the initial log-in operation. Alternatively, a dedicated service account can be employed. For the latter, the service account does not need any elevated priviliges, but must support interactive login to allow for the initial authentication step.
 
-<img src="/wiki/assets/media/data_core/configureasc01.png" alt="configureasc01" style="max-width:300px" loading="lazy" /> <img src="/wiki/assets/media/data_core/configureasc04.png" alt="configureasc04" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/configureasc01.png" alt="configureasc01" style="max-width:300px" loading="lazy" /> <img src="/wiki/assets/media/data_core/configureasc04.png" alt="configureasc04" style="max-width:300px" loading="lazy" />
 
 3. Once credentials are set, start it up.
 
@@ -47,13 +47,13 @@ To connect Data Sources, we need to configure Data Core.
 
 1. Open the App Store Connect configuration page (http://localhost:2006/Service) then select "Configure Data Core"
 
-<img src="/wiki/assets/media/app_store_connect/asc_00.png" alt="asc_00" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/asc_00.png" alt="asc_00" style="max-width:300px" loading="lazy" />
 
 2. From top navigation, select "Real Time Data > Data Sources".
 
-<strong>NB.</strong> Only Data Core Administrators can configure data-sources. If "Real Time Data" is not present in the menu navigation, refer to [Data Core Administrator Privileges](/wiki/app_store_connect/data_core_administrator_privileges.html).
+   <strong>NB.</strong> Only Data Core Administrators can configure data-sources. If "Real Time Data" is not present in the menu navigation, refer to [Data Core Administrator Privileges](/wiki/app_store_connect/data_core_administrator_privileges.html).
 
-<img src="/wiki/assets/media/app_store_connect/asc_01.png" alt="asc_01" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/asc_01.png" alt="asc_01" style="max-width:300px" loading="lazy" />
 
 3. Select "Create a Data Source"
 

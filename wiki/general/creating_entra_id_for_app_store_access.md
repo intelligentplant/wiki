@@ -30,15 +30,15 @@ Microsoft Entra ID is Microsoft's cloud-based identity and access management ser
 To create and configure an Entra ID tenant:
 
 1. <strong>Create an Azure account</strong> (if you don't have one)
-  - [Sign up for a free Azure account](https://azure.microsoft.com/en-us/free/)
+   - [Sign up for a free Azure account](https://azure.microsoft.com/en-us/free/)
 
 1. <strong>Set up your Entra ID tenant</strong>
-  - [Create a new tenant in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/create-new-tenant)
-  - Choose a meaningful tenant name (e.g., "IAS - <Company Name>")
+   - [Create a new tenant in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/create-new-tenant)
+   - Choose a meaningful tenant name (e.g., "IAS - <Company Name>")
 
 1. <strong>Add users to your directory</strong>
-  - [Add or delete users in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/add-users)
-  - Create accounts for employees who need access to the Industrial App Store
+   - [Add or delete users in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/fundamentals/add-users)
+   - Create accounts for employees who need access to the Industrial App Store
 
 1. <strong>Configure security settings</strong> (recommended)
   - [Enable multi-factor authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mfa-howitworks)

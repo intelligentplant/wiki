@@ -9,7 +9,7 @@ The Data Core runtime configuration <sup class="wiki-footnote" title="not to be 
     %ProgramData%\Intelligent Plant\Data Core Application Host\Service\Applications\App Store Connect
 
 2. Create file:
-  DataCore.Settings.json
+   DataCore.Settings.json
 
 3. Add setting overrides such as...
 

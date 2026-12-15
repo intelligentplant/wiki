@@ -19,6 +19,7 @@
 const fs = require('fs');
 const path = require('path');
 const { buildTree, applyDeclaredNav } = require('./build-nav');
+const { fixOrderedLists } = require('./fix-ordered-lists');
 
 const dataDir = process.argv[2];
 const repoRoot = process.argv[3] || path.resolve(__dirname, '..');
@@ -599,6 +600,13 @@ function convertPage(raw, page) {
   // 12. tidy
   text = text.replace(/[ \t]+$/gm, '');
   text = text.replace(/\n{3,}/g, '\n\n');
+
+  // 13. re-join ordered lists. DokuWiki keeps a step's screenshot or bullets at
+  // the same indent as the step itself, and step 8 emitted them flush left — in
+  // Markdown that closes the list, so each step became its own <ol> restarting
+  // at 1. See fix-ordered-lists.js.
+  text = fixOrderedLists(text.split('\n')).lines.join('\n');
+
   return text.trim() + '\n';
 }
 

@@ -24,48 +24,48 @@ In the following examples, we're setting the Alarm Analysis "Event Type" mapping
 
 1. Map a source data core event property called "AlarmAction" to the AA "Event Type" field
 
-`AlarmAction`
+   `AlarmAction`
 
-The double square brackets indicate we're referencing the event-source property collection for a property named "AlarmAction".
+   The double square brackets indicate we're referencing the event-source property collection for a property named "AlarmAction".
 
 2. Value Override
 
-Set event-type to ALM in all cases
+   Set event-type to ALM in all cases
 
-`"ALM"`
+   `"ALM"`
 
-Quote marks indicate this is a text value (rather than a field).
+   Quote marks indicate this is a text value (rather than a field).
 
 3. Logic
 
-The mapping supports logic using a c#-style syntax in conjunction with "double bracket" field selectors.
+   The mapping supports logic using a c#-style syntax in conjunction with "double bracket" field selectors.
 
-For a single statement, the mapping will infer that the result is to be used directly.
+   For a single statement, the mapping will infer that the result is to be used directly.
 
-//Example://
+   //Example://
 
-Map the value from "AlarmAction" event source field converted to upper-case.
+   Map the value from "AlarmAction" event source field converted to upper-case.
 
-```
+   ```
+   
+   ((string)[[AlarmAction]]).ToUpper()
+   ```
 
-((string)[[AlarmAction]]).ToUpper()
-```
+   For more complex multi-line statements, semi-colon statement terminators must be used and an explicit value returned.
 
-For more complex multi-line statements, semi-colon statement terminators must be used and an explicit value returned.
+   //Example://
 
-//Example://
+   If the source data "AlarmAction" field is empty, set the AA Event Type value to "EVT"
 
-If the source data "AlarmAction" field is empty, set the AA Event Type value to "EVT"
-
-```
-
-var alarmAction = (string)[[AlarmAction]];
-if (string.IsNullOrEmpty(alarmAction))
-{
-  return "EVT";
-}
-return alarmAction;
-```
+   ```
+   
+   var alarmAction = (string)[[AlarmAction]];
+   if (string.IsNullOrEmpty(alarmAction))
+   {
+     return "EVT";
+   }
+   return alarmAction;
+   ```
 
 4. Default Mappings
 

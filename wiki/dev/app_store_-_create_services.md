@@ -29,7 +29,7 @@ permalink: /dev/app_store_-_create_services.html
 
 1. Open web.config file and update <em><strong>ServiceAppId</strong></em> and <em><strong>ServiceAppSecret</strong></em> with the service app hub which you have created in the steps above.
 
-![service_app_vs](/wiki/assets/media/dev/service_app_vs.png)
+   ![service_app_vs](/wiki/assets/media/dev/service_app_vs.png)
 
 2. In the example a SQL repository is used to store user tokens, you could use the example model by modifying the connection string to use your SQL server or you could implement your own solution/ repository.
 

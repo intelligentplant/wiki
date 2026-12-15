@@ -13,12 +13,13 @@ To check if your App Store Connect requires upgrading, read on...
 
 ### Is my App Store Connect affected?
 
- 1. Log on to server hosting App Store Connect software
+1. Log on to server hosting App Store Connect software
 
- 2. Check version of file:
-  %ProgramFiles%\Intelligent Plant\Data Core\DataCore.ApplicationHost.exe
+2. Check version of file:
 
-<img src="/wiki/assets/media/datacore/hostversion.png" alt="hostversion" style="max-width:400px" loading="lazy" />
+   %ProgramFiles%\Intelligent Plant\Data Core\DataCore.ApplicationHost.exe
+
+   <img src="/wiki/assets/media/datacore/hostversion.png" alt="hostversion" style="max-width:400px" loading="lazy" />
 
 3. If version is less than <strong>3.2.16245 (8 Feb 2021)</strong> action is required. Either upgrade App Store Connect to the latest version or configure security via windows registry.
 

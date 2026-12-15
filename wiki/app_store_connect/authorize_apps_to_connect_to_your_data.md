@@ -23,7 +23,7 @@ In order to approve an App to access a new Data Source:
 
 1. Open the App Store [https://appstore.intelligentplant.com](https://appstore.intelligentplant.com)
 
-<img src="/wiki/assets/media/app_store_connect/datasources.gif" alt="datasources" style="max-width:600px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/datasources.gif" alt="datasources" style="max-width:600px" loading="lazy" />
 
 2. Navigate to "My Account > Apps"
 

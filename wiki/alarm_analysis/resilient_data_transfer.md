@@ -23,7 +23,7 @@ A two box installation is required, with the following Data Core configuration:
   1. On an immediate data relay to App Store Connect (Fast TCP Out)
   1. To a local data repository (Big Data Sink)
 
-- A second process on the Data Core Node polls the local data repository for stored events (Big Data Source) and sends to...
+     - A second process on the Data Core Node polls the local data repository for stored events (Big Data Source) and sends to...
   1. a further data relay that awaits an Ack from the App Store Connect (TCP Out). If Ack is not received, data is resubmitted.
 
 - App Store Connect listens for incoming events (TCP In) and stores to a local data repository (Big Data Sink).
@@ -163,17 +163,17 @@ A quick test is to execute a URL search query.
 
 1. Log on to servers hosting Data Core Node
 
-Open web browser and enter
-`http://localhost:9200/_cat/indices/tcpprinterstream.evt_*?v`
+   Open web browser and enter
+   `http://localhost:9200/_cat/indices/tcpprinterstream.evt_*?v`
 
-A "doc.count" greater than zero indicates Alarm & Event data is successfully stored.
+   A "doc.count" greater than zero indicates Alarm & Event data is successfully stored.
 
-```
-health status index                          pri rep docs.count docs.deleted store.size pri.store.size
-green  open   tcpprinterstream.evtidx_201802   2   0         10            0    211.7kb        211.7kb
-```
+   ```
+   health status index                          pri rep docs.count docs.deleted store.size pri.store.size
+   green  open   tcpprinterstream.evtidx_201802   2   0         10            0    211.7kb        211.7kb
+   ```
 
-A "doc.count" field
+   A "doc.count" field
 
 2. Log on to servers hosting App Store Connect
 

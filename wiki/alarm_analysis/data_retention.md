@@ -40,14 +40,14 @@ Only remove unprocessed data if satisfied historic re-processing of historic is 
 ### Configuring a Data Retention Policy
 
 1. On App Store Connect server, Open App Store Connect (http://localhost:2006/Service) <br />
-Then navigate to "Real-Time Data > Data Sources".
+   Then navigate to "Real-Time Data > Data Sources".
 
-<img src="/wiki/assets/media/app_store_connect/asc_01.png" alt="asc_01" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/asc_01.png" alt="asc_01" style="max-width:300px" loading="lazy" />
 
 2. Select the Alarm Analysis data source for which a Data Retention Policy is required. <br />
-Navigate to "Actions > Configure Data Source Settings".
+   Navigate to "Actions > Configure Data Source Settings".
 
-<img src="/wiki/assets/media/alarm_analysis/dataretention01.png" alt="dataretention01" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/alarm_analysis/dataretention01.png" alt="dataretention01" style="max-width:300px" loading="lazy" />
 
 3. Scroll to "Data Retention" settings.
 

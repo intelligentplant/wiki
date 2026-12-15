@@ -33,9 +33,9 @@ To update the Add-In double click the "Excel Query Add-In" icon on your desktop.
 1. Unsure the "Remove the application from this computer" option is selected
 1. Click "Ok"
 
-You may start getting an error when Excel opens that says the add-in can't be found, to fix this either reinstall the add-in or remove the add-in from Excel.
+   You may start getting an error when Excel opens that says the add-in can't be found, to fix this either reinstall the add-in or remove the add-in from Excel.
 
-To remove the add-in from Excel:
+   To remove the add-in from Excel:
 
 1. Open Excel
 1. Dismiss the warning

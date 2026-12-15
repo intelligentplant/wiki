@@ -15,10 +15,10 @@ To obtain Data Core Administrator privileges, a user must belong to the "Data Co
 
 1. Open Computer Management and select "System Tools > Local Users and Groups > Groups > Data Core Administrators"
 
-<img src="/wiki/assets/media/app_store_connect/asc_05.png" alt="asc_05" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/asc_05.png" alt="asc_05" style="max-width:500px" loading="lazy" />
 
 2. Double click group to open and add required users.
 
-<img src="/wiki/assets/media/app_store_connect/asc_06.png" alt="asc_06" style="max-width:300px" loading="lazy" />
+   <img src="/wiki/assets/media/app_store_connect/asc_06.png" alt="asc_06" style="max-width:300px" loading="lazy" />
 
 3. Log out and back-in to collect new privileges. Alternatively, try a full reboot.

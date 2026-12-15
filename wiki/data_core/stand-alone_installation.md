@@ -21,45 +21,45 @@ Alternatively, if your server has an outgoing internet connection, consider crea
 
 1. Download Installer and latest stable Node Package
 
-- [Installer.DataCore.StandAlone.exe](https://downloads.intelligentplant.com/installers/Installer.DataCore.StandAlone.exe)
-- [https://packages.intelligentplant.com/stable/nuget](https://packages.intelligentplant.com/stable/nuget) (DataCore.ApplicationHost.Node)
+   - [Installer.DataCore.StandAlone.exe](https://downloads.intelligentplant.com/installers/Installer.DataCore.StandAlone.exe)
+   - [https://packages.intelligentplant.com/stable/nuget](https://packages.intelligentplant.com/stable/nuget) (DataCore.ApplicationHost.Node)
 
 2. Run Installer
 
 3. Copy package to packages folder
 
-- %ProgramFiles%\Intelligent Plant\Data Core\Packages
+   - %ProgramFiles%\Intelligent Plant\Data Core\Packages
 
 4. Open Data Core website
 
-- http://localhost:2006/Service
-- Click "Create Application"
+   - http://localhost:2006/Service
+   - Click "Create Application"
 
-<img src="/wiki/assets/media/data_core/datacoreinstall01.png" alt="datacoreinstall01" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/datacoreinstall01.png" alt="datacoreinstall01" style="max-width:500px" loading="lazy" />
 
 5. Configure the following properties:
 
-- Repository: local
-- Name: Data Core Node
-- Apply updates: checked
-- Enabled: checked
-- Click “Add Application”
+   - Repository: local
+   - Name: Data Core Node
+   - Apply updates: checked
+   - Enabled: checked
+   - Click “Add Application”
 
-<img src="/wiki/assets/media/data_core/datacoreinstall02.png" alt="datacoreinstall02" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/datacoreinstall02.png" alt="datacoreinstall02" style="max-width:500px" loading="lazy" />
 
 6. The Data Core "Application" starts automatically. Now open the Application.
 
-<img src="/wiki/assets/media/data_core/datacoreinstall03.png" alt="datacoreinstall03" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/datacoreinstall03.png" alt="datacoreinstall03" style="max-width:500px" loading="lazy" />
 
 7. Select "Update License"
 
-<img src="/wiki/assets/media/data_core/datacoreinstall04.png" alt="datacoreinstall04" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/datacoreinstall04.png" alt="datacoreinstall04" style="max-width:500px" loading="lazy" />
 
 8. Request a Data Core license key from Intelligent Plant, specifying Machine Id.
 
-- Once supplied, enter then click “Update License”.
+   - Once supplied, enter then click “Update License”.
 
-<img src="/wiki/assets/media/data_core/datacoreinstall05.png" alt="datacoreinstall05" style="max-width:500px" loading="lazy" />
+   <img src="/wiki/assets/media/data_core/datacoreinstall05.png" alt="datacoreinstall05" style="max-width:500px" loading="lazy" />
 
 9. Finally, reboot the server.
 

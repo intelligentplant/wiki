@@ -30,7 +30,7 @@ Before going through the steps, please make sure you have Power BI Desktop insta
 1. Open up Power BI Desktop.
 1. On the Home tab, select "Get Data".
 1. Enter in "Industrial App Store" and click "Connect".
-<img src="/wiki/assets/media/power_bi_connector/ias-connector-01.png" alt="Connect to your data" style="max-width:400px" loading="lazy" />
+   <img src="/wiki/assets/media/power_bi_connector/ias-connector-01.png" alt="Connect to your data" style="max-width:400px" loading="lazy" />
 1. Click "Sign In". The App Authorization page will pop up (if you have used and authorized the connector before, you may not see this window. Skip to step 7.)
 1. Select which data sources you wish to use on Power BI Desktop by clicking on them. When selected, they will turn green. Note - If you do not see the data source you need, please contact your Administrator.
 1. Scroll to the bottom of the App Authorization page and click "I agree - sign me into Power BI Connector".

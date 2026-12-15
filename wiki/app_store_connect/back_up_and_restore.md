@@ -167,17 +167,17 @@ A "month retention policy" of 6 will keep daily snapshots spanning the last 6 mo
 
 1. Open the BackUp Utility config file. <br /> For a default installation, the config file is located:
 
-`C:\Program Files\Intelligent Plant\Big Data\BackupUtility\BackupUtility.exe.config`
+   `C:\Program Files\Intelligent Plant\Big Data\BackupUtility\BackupUtility.exe.config`
 
 2. Refer to  <strong>AppSettings</strong> section and modify <strong>DayRetentionPolicy</strong> setting.
 
-```
-
-  <appSettings>
-    <add key="BigDataUrl" value="http://localhost:9200"/>
-    <add key="DayRetentionPolicy" value="7"/>
-    <add key="MonthRetentionPolicy" value="6"/>
-  </appSettings>
-```
+   ```
+   
+     <appSettings>
+       <add key="BigDataUrl" value="http://localhost:9200"/>
+       <add key="DayRetentionPolicy" value="7"/>
+       <add key="MonthRetentionPolicy" value="6"/>
+     </appSettings>
+   ```
 
 3. Save file <br /> The new setting will take effect the next time the BackupUtility is started.

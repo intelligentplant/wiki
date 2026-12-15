@@ -12,15 +12,15 @@ App Store Connect also requires <strong>OSIsoft PI Data Source Driver</strong>. 
 
 1. Open you App Store Connection and select "Data Sources".
 
-![piconfig01](/wiki/assets/media/data_core/piconfig01.png)
+   ![piconfig01](/wiki/assets/media/data_core/piconfig01.png)
 
 2. Select "Create New Data Source"
 
-![piconfig02](/wiki/assets/media/data_core/piconfig02.png)
+   ![piconfig02](/wiki/assets/media/data_core/piconfig02.png)
 
 3. Select Type "OSISoft PI" and provide a name for your Data Source connection.
 
-![piconfig03](/wiki/assets/media/data_core/piconfig03.png)
+   ![piconfig03](/wiki/assets/media/data_core/piconfig03.png)
 
 4. Configure your PI Server settings. Most of the default settings should suffice, however you will need to enter details for "Server", "Username" and "Password". Finally, set the "Disabled" setting to "False".
 

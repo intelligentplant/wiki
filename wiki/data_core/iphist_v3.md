@@ -23,7 +23,7 @@ You will need to contact <support@intelligentplant.com> to be sent the package f
 
 5. Modify the <code>C:\ProgramData\Intelligent Plant\Data Core Application Host\Service\Applications\App Store Connect\DataCore.config</code> file to add a new data source type definition. Add this definition to the <code>dataSourceTypes</code> block after the IP Hist definition:
 
-<code><dataSourceType name="IP Historian v3" description="Intelligent Plant Historian v3" type="DataCore.IPHist3.IPHistDriver, DataCore.IPHist3" /></code>
+   <code><dataSourceType name="IP Historian v3" description="Intelligent Plant Historian v3" type="DataCore.IPHist3.IPHistDriver, DataCore.IPHist3" /></code>
 
 6. Restart the data core service to prompt an update which should pick up the new package.
 
@@ -32,8 +32,8 @@ You will need to contact <support@intelligentplant.com> to be sent the package f
 1. Download the latest version of Elastic Search 7 from the Elastic website.Development and testing was primarily done with verison 7.17.3 but any 7.x version should work. https://www.elastic.co/downloads/past-releases#elastic-search
 
 2. Extract the zip file to where-ever you would like. Open the elastic search config file ("<elastic directory>\config\elasticsearch.yml") and modify the following settings:
-- <code>http.max_content_length: 500mb</code>
-- <code>http.port: 9203</code> (Optional) This is to prevent a port binding conflict with the Big Data Service used by Alarm Analysis and IP Hist v2.
+   - <code>http.max_content_length: 500mb</code>
+   - <code>http.port: 9203</code> (Optional) This is to prevent a port binding conflict with the Big Data Service used by Alarm Analysis and IP Hist v2.
 
 3. Open an adminsitrator terminal and navigate to the "<elastic directory>\bin" folder. The run `elasticsearch-service.bat install`
 
@@ -53,7 +53,7 @@ You can download the migration tool here: [http://downloads.intelligentplant.com
 1. Add the path to the <code>%%ip_hist_tool%%</code> folder to your PATH environment variable
 1. Open a terminal and type <code>%%ip_hist_tool --help%%</code> to verify that the tool is working
 
-On windows:
+   On windows:
 1. Extract the contents of <code>%%ip_hist_tool.zip%%</code> to <code>%%C:\%%</code>
 1. Search for "environment variable" in the start menu search bar and click the "Edit the system enivironment variables" option
 1. Click the button labeled "Environment Variables..."
