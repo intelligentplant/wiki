@@ -5,7 +5,7 @@ permalink: /data_core/app_store_connect_updates.html
 ---
 Once installed, App Store Connect automatically receives runtime software updates.
 
-By default, App Store Connect receives updates from its stable channel. You can also use a pre-release channel to get access to preview features.
+By default, App Store Connect receives updates from its "default" channel. You can also use a pre-release channel to get access to preview features.
 
 The easiest way to configure the channel you want to use is by downloading the [App Store Connect command line administration tool](https://downloads.intelligentplant.com/data-core-update-manager) (<code>ipdc-update</code>) onto your App Store Connect machine.
 
