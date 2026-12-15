@@ -122,7 +122,11 @@ for (const rel of pages) {
   if (trOpen !== trClose) fail(`${rel}: ${trOpen} <tr> vs ${trClose} </tr>`);
 
   // leftover DokuWiki syntax (ignoring fenced code, which is verbatim)
-  const prose = body.replace(/```[\s\S]*?```/g, '');
+  // Liquid is evaluated by Jekyll before publication, so `{{ ... }}` expressions
+  // are valid here and must not be reported as unconverted DokuWiki media refs.
+  const prose = body
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/\{\{[^{}]*\}\}/g, '');
   for (const [label, re] of [
     ['DokuWiki heading', /^={2,7}\s|\s={2,7}$/m],
     ['unconverted wiki link', /\[\[[^\]]*\]\]/],

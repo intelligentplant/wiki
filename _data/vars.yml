@@ -1,0 +1,3 @@
+# Shared constants, exposed to pages and layouts as site.data.vars.
+# Reference them with Liquid, e.g. {{ site.data.vars.nuget_feed_url }}.
+nuget_feed_url: https://packages.intelligentplant.com/default/nuget

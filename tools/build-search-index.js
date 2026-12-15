@@ -17,8 +17,10 @@
 
 const fs = require('fs');
 const path = require('path');
+const { loadVars } = require('./load-vars');
 
 const repoRoot = process.argv[2] || path.resolve(__dirname, '..');
+const vars = loadVars(repoRoot);
 const wikiDir = path.join(repoRoot, 'wiki');
 const outPath = path.join(repoRoot, 'assets', 'js', 'search-index.json');
 const EXCERPT_LENGTH = 160;
@@ -50,6 +52,14 @@ function readFrontMatter(text) {
   return [fm, text.slice(m[0].length)];
 }
 
+/** Substitutes `{{ site.data.vars.key }}` with its value from _data/vars.yml. */
+function resolveLiquid(text) {
+  return String(text).replace(
+    /\{\{\s*site\.data\.vars\.([A-Za-z0-9_]+)\s*\}\}/g,
+    (_m, key) => (key in vars ? vars[key] : _m)
+  );
+}
+
 /** kramdown's `auto_ids` slug, used to link straight at a heading. */
 function slugify(s) {
   return String(s)
@@ -76,8 +86,12 @@ function plain(text) {
 
 function buildEntry(file) {
   const raw = fs.readFileSync(file, 'utf8');
-  const [fm, body] = readFrontMatter(raw);
+  const [fm, source] = readFrontMatter(raw);
   if (!fm.permalink) return null;
+
+  // Resolve Liquid before indexing, so the body text a visitor can search for is
+  // the rendered value rather than the `{{ site.data.vars.* }}` template.
+  const body = resolveLiquid(source);
 
   const headings = [];
   for (const m of body.matchAll(/^(#{2,3})\s+(.+?)\s*$/gm)) {

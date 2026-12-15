@@ -5,6 +5,7 @@
    close approximation, not a replacement for the GitHub Pages build. */
 const fs = require('fs');
 const path = require('path');
+const { loadVars } = require('../load-vars');
 const { Liquid } = require('liquidjs');
 const MarkdownIt = require('markdown-it');
 const anchor = require('markdown-it-anchor');
@@ -86,7 +87,13 @@ const site = {
   title: 'Industrial App Store Wiki',
   description: 'Documentation for the Industrial App Store.',
   baseurl: baseUrl,
-  data: { nav: JSON.parse(fs.readFileSync(path.join(repo, '_data', 'nav.json'), 'utf8')) },
+  // Jekyll loads every `_data/*.yml|json` into `site.data`; the layouts must see
+  // the same keys here or a template reading site.data.vars would render empty
+  // locally while working on GitHub Pages.
+  data: {
+    nav: JSON.parse(fs.readFileSync(path.join(repo, '_data', 'nav.json'), 'utf8')),
+    vars: loadVars(repo),
+  },
 };
 
 const layouts = {};
@@ -118,16 +125,13 @@ const errors = [];
     try {
       const parsed = readFrontMatter(fs.readFileSync(file, 'utf8'));
       fm = parsed.fm;
-      // Jekyll runs Liquid over an .html page's body but never Markdown, so
-      // `<p hidden>` in 404.html must reach the layout untouched. Running
-      // markdown-it over it would escape the raw HTML. Markdown pages keep going
-      // through markdown-it (which the preview has always done, without a prior
-      // Liquid pass — no page currently needs one).
-      if (/\.html$/i.test(file)) {
-        htmlBody = await engine.parseAndRender(parsed.body, { page: { ...fm, url: fm.permalink }, site });
-      } else {
-        htmlBody = md.render(parsed.body);
-      }
+      // Jekyll runs Liquid over a page body before it converts the rest. For .html
+      // pages no Markdown follows, so `<p hidden>` in 404.html reaches the layout
+      // untouched; for .md pages the Liquid result is what markdown-it renders.
+      // The Liquid pass is what makes `{{ site.data.vars.* }}` in page bodies work
+      // the same way locally as on GitHub Pages.
+      const body = await engine.parseAndRender(parsed.body, { page: { ...fm, url: fm.permalink }, site });
+      htmlBody = /\.html$/i.test(file) ? body : md.render(body);
     } catch (e) {
       errors.push(`${rel}: ${e.message}`);
       continue;

@@ -22,7 +22,7 @@ Alternatively, if your server has an outgoing internet connection, consider crea
 1. Download Installer and latest stable Node Package
 
    - [Installer.DataCore.StandAlone.exe](https://downloads.intelligentplant.com/installers/Installer.DataCore.StandAlone.exe)
-   - [https://packages.intelligentplant.com/default/nuget](https://packages.intelligentplant.com/default/nuget) (DataCore.ApplicationHost.Node)
+   - [{{ site.data.vars.nuget_feed_url }}]({{ site.data.vars.nuget_feed_url }}) (DataCore.ApplicationHost.Node)
 
 2. Run Installer
 
